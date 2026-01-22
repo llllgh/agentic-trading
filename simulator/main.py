@@ -453,11 +453,16 @@ async def _call_alphabot_a2a(
         sim_logger.error(
             f"A2A HTTP Error to AlphaBot: {http_err.status_code} - {http_err.message}",
         )
+        hint = ""
+        if http_err.status_code == 426 and ".well-known/agent-card.json" in http_err.message:
+            hint = (
+                " This usually means the URL is not an AlphaBot A2A server (port conflict)."
+            )
         outcome["error"] = (
             f"AlphaBot Connection/HTTP Error: {http_err.status_code} - {http_err.message}"
         )
         raise ConnectionError(
-            f"AlphaBot A2A HTTP Error: {http_err.message}",
+            f"AlphaBot A2A HTTP Error: {http_err.message}{hint}",
         ) from http_err
     except A2AClientJSONError as json_err:
         sim_logger.error(f"A2A JSON Error from AlphaBot: {json_err.message}")

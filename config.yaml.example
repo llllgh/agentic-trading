@@ -1,0 +1,9 @@
+model:
+  agent:
+    provider: openai
+    name: ${ARK_ENDPOINT_ID}
+    api_base: https://ark.cn-beijing.volces.com/api/v3/
+    api_key: ${ARK_API_KEY}
+    encrypted: true # true | false
+    caching: enabled # enabled | disabled
+    max_llm_calls: 100
